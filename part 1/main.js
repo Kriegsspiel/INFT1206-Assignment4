@@ -1,3 +1,10 @@
+/*
+    Name: Olivier J.R Blot-Fouche
+    File: main.js
+    Date: 07 December 2026
+    Generates randomized silly stories using JavaScript.
+*/
+
 // Complete variable definitions and random functions
 
 const customName = document.getElementById("custom-name");
