@@ -18,41 +18,38 @@ function randomValueFromArray(array) {
 
 // Raw text strings
 
-// Willy the Goblin
-// Big Daddy
-// Father Christmas
+const insertX =["Willy the Goblin", "Big Daddy", "Father Christmas"];
+const insertY =["the soup kitchen", "Disneyland", "the White House"];
+const insertZ =["spontaneously combusted", "melted into a puddle on the sidewalk", "turned into a slug and slithered away"];
 
-// the soup kitchen
-// Disneyland
-// the White House
+// Story template
 
-// spontaneously combusted
-// melted into a puddle on the sidewalk
-// turned into a slug and slithered away
-
-// Partial return random string function
-
-function returnRandomStoryString() {
-  // It was 94 Fahrenheit outside, so :insertx: went for a walk. When they got to :inserty:, they stared in horror for a few moments, then :insertz:. Bob saw the whole thing, but was not surprised — :insertx: weighs 300 pounds, and it was a hot day.
-
-  return storyText;
-}
+const storyText = `It was 94 Fahrenheit outside, so :insertx: went for a walk. When they got to :inserty:, they stared in horror for a few moments, then :insertz:. Bob saw the whole thing, but was not surprised — :insertx: weighs 300 pounds, and it was a hot day.`;
 
 // Event listener and partial generate function definition
 
-generateBtn.addEventListener("click", generateStory);
+generateBtn.addEventListener("click", result);
 
-function generateStory() {
-  if (customName.value !== "") {
-    const name = customName.value;
-  }
+function result() {
+  let newStory = storyText;
+  const xItem = randomValueFromArray(insertX);
+  const yItem = randomValueFromArray(insertY);
+  const zItem = randomValueFromArray(insertZ);
 
-  if (document.getElementById("uk").checked) {
-    const weight = Math.round(300);
-    const temperature = Math.round(94);
-  }
+  newStory = newStory.replaceAll(":insertx:", xItem);
+  newStory = newStory.replaceAll(":inserty:", yItem);
+  newStory = newStory.replaceAll(":insertz:", zItem);
 
-  // TODO: replace "" with the correct expression
-  story.textContent = "";
-  story.style.visibility = "visible";
+if (customName.value !== "") {
+  const name = customName.value;
+}
+
+if (document.getElementById("uk").checked) {
+  const weight = Math.round(300);
+  const temperature = Math.round(94);
+}
+
+// TODO: replace "" with the correct expression
+story.textContent = newStory;
+story.style.visibility = "visible";
 }
