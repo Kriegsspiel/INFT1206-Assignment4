@@ -9,6 +9,11 @@
 const canvas = document.querySelector("canvas");
 const ctx = canvas.getContext("2d");
 
+// Ball counter
+
+const para = document.querySelector("p");
+let count = 0;
+
 const width = (canvas.width = window.innerWidth);
 const height = (canvas.height = window.innerHeight);
 
@@ -144,6 +149,8 @@ class EvilCircle extends Shape {
 
         if (distance < this.size + ball.size) {
           ball.exists = false;
+           count--;
+           para.textContent = `Ball count: ${count}`;
         }
       }
     }
@@ -166,6 +173,8 @@ while (balls.length < 25) {
   );
 
   balls.push(ball);
+   count++;
+  para.textContent = `Ball count: ${count}`;
 }
 // Create the player-controlled EvilCircle
 
