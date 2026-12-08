@@ -167,6 +167,10 @@ while (balls.length < 25) {
 
   balls.push(ball);
 }
+// Create the player-controlled EvilCircle
+
+const evilCircle = new EvilCircle(100, 100);
+
 // Animate the balls
 
 function loop() {
@@ -174,11 +178,16 @@ function loop() {
   ctx.fillRect(0, 0, width, height);
 
   for (const ball of balls) {
-    ball.draw();
-    ball.update();
-    ball.collisionDetect();
-
+    if (ball.exists) {
+      ball.draw();
+      ball.update();
+      ball.collisionDetect();
+    }
   }
+
+  evilCircle.draw();
+  evilCircle.checkBounds();
+  evilCircle.collisionDetect();
 
   requestAnimationFrame(loop);
 }
