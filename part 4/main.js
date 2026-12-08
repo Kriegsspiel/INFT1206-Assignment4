@@ -2,7 +2,7 @@
     Name: Olivier J.R Blot-Fouche
     File: main.js
     Date: 07 December 2026
-    Creates and animates bouncing balls with collision detection.
+    Implements class inheritance and a player-controlled EvilCircle.
 */
 // setup canvas
 
