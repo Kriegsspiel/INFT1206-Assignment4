@@ -18,3 +18,18 @@ const images = [
     {filename: "pic4.jpg", alt: "Section of wall from a pharaoh's tomb"},
     {filename: "pic5.jpg", alt: "Large moth on a leaf"}
 ];
+// Add the images to the thumbnail bar
+
+const baseURL = "images/";
+
+for (let i = 1; i <= images.length; i++) {
+  const image = images[i - 1];
+
+  const newImage = document.createElement("img");
+
+  newImage.src = `${baseURL}${image.filename}`;
+  newImage.alt = image.alt;
+  newImage.tabIndex = 0;
+
+  thumbBar.appendChild(newImage);
+}
