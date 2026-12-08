@@ -32,4 +32,11 @@ for (let i = 1; i <= images.length; i++) {
   newImage.tabIndex = 0;
 
   thumbBar.appendChild(newImage);
+  newImage.addEventListener("click", updateDisplayedImage);
+}
+// Update the displayed image
+
+function updateDisplayedImage(e) {
+  displayedImage.src = e.target.src;
+  displayedImage.alt = e.target.alt;
 }
